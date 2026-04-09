@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GhostShare | Secure P2P File Transfer</title>
+    <meta name="description" content="Secure, fast, and private browser-to-browser P2P file transfer with liquid physics." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="logo">
+          <span class="ghost-icon">👻</span>
+          <h1>GhostShare</h1>
+        </div>
+        <div id="status-badge" class="badge">Offline</div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="tagline">Direct. Secure. Liquid.</p>
+          <div id="peer-id-container" class="glass-panel">
+            <span class="label">Your ID:</span>
+            <code id="my-id">Generating...</code>
+            <button id="copy-id-btn" title="Copy ID">📋</button>
+          </div>
+        </section>
+
+        <section id="liquid-zone-container">
+          <div id="liquid-zone">
+            <!-- Canvas for liquid physics -->
+            <canvas id="liquid-canvas"></canvas>
+            <div class="zone-content">
+              <div class="drop-icon">📁</div>
+              <h2>Drop files to share</h2>
+              <p>or click to browse</p>
+              <input type="file" id="file-input" multiple hidden />
+            </div>
+          </div>
+        </section>
+
+        <section id="connections" class="glass-panel">
+          <h3>Connect to a Ghost</h3>
+          <div class="input-group">
+            <input type="text" id="remote-id" placeholder="Paste Remote ID..." />
+            <button id="connect-btn">Connect</button>
+          </div>
+        </section>
+
+        <section id="transfer-list-container">
+          <div id="transfer-list">
+            <!-- Transfers will appear here -->
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>&copy; 2026 GhostShare. No servers. Just peers.</p>
+      </footer>
+
+      <!-- SVG Filters for the gooey effect if needed outside canvas -->
+      <svg style="display: none;">
+        <defs>
+          <filter id="goo">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+          </filter>
+        </defs>
+      </svg>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
